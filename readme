@@ -21,11 +21,9 @@ https://github.com/JeffersonLab/solid_release/blob/master/howto_evgen.md
 general running instruction as follows, don't use this
 > source setup (for the container only)
 >./evgen_inclusive_e <input_file> [doIncomingEloss] [doRadiateBornXS]
-
 a root file and a txt file in lund format will be produced in the current directory
 
-see inputfile examples under input dir
-the main parameters are as follows:
+see inputfile examples under input dir. the main parameters are as follows:
 * num_evt: number of trial events thrown evenly in costheta,phi,P space. only physical events in 0<x_bj<1 will be kept. thus output events are less than this
 * Fit_model: 21 with 2021 fit, 9 with 2009 fit + pdf
 * rad: 0 Born cross section only; 1:unpolarized radiative cross section with vertex z smearing; 2:unpolarized radiative cross section without vertex z smearing
@@ -34,6 +32,8 @@ the main parameters are as follows:
 the optional command line options are
 * doIncomingEloss=1 will turn on Eloss for beam before vertex, default is 0
 * doRadiateBornXS=0 will turn rad off by ignoring input file, default is 1
+* refer to the following for some luminosity setting
+https://solid.jlab.org/wiki/index.php?title=Full_simulation_and_file_sharing#luminosity_and_radiation_thickness
 
 # how to analyze output 
 --------------------
@@ -44,7 +44,7 @@ module load root/6.32.08
 some output at /work/halla/solid/evgen/evgen_inclusive_e/
 
 * plot eAll distribution with and without SoLID acceptance
-> root 'analysis_eAll.C("eDIS_rootfile","acceptance_rootfile",beam_energy)'
+> root 'analysis_eAll.C("eAll_rootfile","acceptance_rootfile",beam_energy)'
 > root 'analysis_eAll.C("/work/halla/solid/evgen/evgen_inclusive_e/commit0a256eb_20250521/eAll_solid_SIDIS_He3_11GeV_theta5-35deg_fit21_rad0_1e6.root","/group/solid/solid_github/JeffersonLab/solid_gemc/analysis/acceptance/result_SIDIS_He3/201701_24GeV/acceptance_solid_SIDIS_He3_electron_1e7_201701_output_final.root",11)'
 > root 'analysis_eAll.C("/work/halla/solid/evgen/evgen_inclusive_e/commit0a256eb_20250521/eAll_solid_SIDIS_NH3_11GeV_theta3-90deg_fit21_rad0_5e6.root","/group/solid/solid_github/JeffersonLab/solid_gemc/analysis/acceptance/result_SIDIS_NH3/202012_24GeV/acceptance_solid_SIDIS_NH3_24GeV_electron_1e7_202012_output_final.root",11)'
 
@@ -62,8 +62,29 @@ some output at /work/halla/solid/evgen/evgen_inclusive_e/
 * compare rad and norad
 > root analysis_rad_norad_2D_plot.C
 
+* PVDIS FOM (relative statistical error of Apv in x and Q2 bins) directly from generator output
+use a theta angle cut (deg), a momentum cut (default 2 GeV) and an overall event reduction factor (default 1/3), no kinematics dependent baffle, detector or trigger efficiency
+input wildcard is allowed, rate is divided by number of files. for file merged by hadd, give number of runs by hand
+> root -b -q 'analysis_eAll_PVDIS_FOM_gen.C("eAll_rootfile",22,35)'
+> root -b -q 'analysis_eAll_PVDIS_FOM_gen.C("eAll_rootfile",theta_min,theta_max,days,beam_polarization,number_of_runs,p_min,factor)'
+table (.txt) and plot (.png) are saved in current dir
+
+* PVDIS physics projection for 11 GeV LD2 only: A/Q2 vs x, sin2thetaW error, and dA/A when changing theta_min or theta_max
+same arguments, cuts and defaults as analysis_eAll_PVDIS_FOM_gen.C, except days is 120 by default
+Apv is generator Abeam, only sin2thetaW error uses parton model formula in the code. statistical error only
+it needs generator output made after the Abeam fix, a warning is printed for older file
+> root -b -q 'analysis_eAll_PVDIS_physics_gen.C("eAll_rootfile",22,35)'
+table (.txt) and plot (.png) are saved in current dir
+
 # log of major changes 
 --------------------
+2026/12/22 commit 10fea4c
+fix Abeam and AL, by Zhiwen Zhao
+1) average of proton and neutron is now weighted by F1g, it was only by Z and A
+2) F1g in the asymmetry ratio no longer has R and target mass correction, because gz structure functions don't have it
+Abeam and AL in output from older versions are wrong for all targets. for LD2 at 11 GeV and 22-35 deg, Abeam was 8-13% too large. rate and kinematics are not affected
+add analysis_eAll_PVDIS_FOM_gen.C and analysis_eAll_PVDIS_physics_gen.C
+
 2025/5/21 commit 2f12a68
 let scale only apply to model 9 and ignore it for fit model 21, by Zhiwen Zhao
 
@@ -110,7 +131,7 @@ The current setup file has default ROOT and LHAPDF6 path on ifarm
 You need to put your ROOT and LHAPDF6 path if compiling on other machine
 
 >source setup
->cmake .
+>cmake3 .
 >make
 
 a temporary compiling tool, don't use this
