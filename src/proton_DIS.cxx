@@ -306,7 +306,7 @@ double calculate_proton_AL(PDF* unpol_pdf, PDF* pol_pdf, double x, double Q2, do
 	double Y_m = 2.0*y - y*y;
 	double Y_p = y*y -2.0*y + 2;
 
-	double F1g = calculate_proton_F1g(unpol_pdf, x, Q2);
+	double F1g = calculate_proton_F2g(unpol_pdf, x, Q2)/(2.0*x);  //no R and target mass correction, same as gz structure functions, so they cancel in ratio
 	double g1gz = calculate_proton_g1gz(pol_pdf, x, Q2);
 	double g5gz = calculate_proton_g5gz(pol_pdf, x, Q2);
 
@@ -322,7 +322,7 @@ double calculate_proton_AL_g1gz(PDF* unpol_pdf, PDF* pol_pdf, double x, double Q
 	double Y_m = 2.0*y - y*y;
 	double Y_p = y*y -2.0*y + 2;
 
-	double F1g = calculate_proton_F1g(unpol_pdf, x, Q2);
+	double F1g = calculate_proton_F2g(unpol_pdf, x, Q2)/(2.0*x);  //no R and target mass correction, same as gz structure functions, so they cancel in ratio
 	double g1gz = calculate_proton_g1gz(pol_pdf, x, Q2);
 	// double g5gz = calculate_proton_g5gz(pol_pdf, x, Q2);
 
@@ -338,7 +338,7 @@ double calculate_proton_AL_g5gz(PDF* unpol_pdf, PDF* pol_pdf, double x, double Q
 	// double Y_m = 2.0*y - y*y;
 	// double Y_p = y*y -2.0*y + 2;
 
-	double F1g = calculate_proton_F1g(unpol_pdf, x, Q2);
+	double F1g = calculate_proton_F2g(unpol_pdf, x, Q2)/(2.0*x);  //no R and target mass correction, same as gz structure functions, so they cancel in ratio
 	// double g1gz = calculate_proton_g1gz(pol_pdf, x, Q2);
 	double g5gz = calculate_proton_g5gz(pol_pdf, x, Q2);
 
@@ -421,7 +421,7 @@ double calculate_proton_F3gz(PDF* unpol_pdf, double x, double Q2){
 
 //#######################################################################
 double calculate_proton_Abeam(PDF* unpol_pdf, double x, double Q2, double y){
-	double F1g = calculate_proton_F1g(unpol_pdf, x, Q2);
+	double F1g = calculate_proton_F2g(unpol_pdf, x, Q2)/(2.0*x);  //no R and target mass correction, same as gz structure functions, so they cancel in ratio
 	double F1gz = calculate_proton_F1gz(unpol_pdf, x, Q2);
 	double F3gz = calculate_proton_F3gz(unpol_pdf, x, Q2);
 	double Abeam= GF*Q2/2/sqrt(2)/PI/alpha * ( gA_e * F1gz/F1g + gv_e * (2*y-y*y)/2.0/(y*y-2*y+2) * F3gz/F1g  );

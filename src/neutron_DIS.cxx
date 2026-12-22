@@ -348,7 +348,7 @@ double calculate_neutron_F3gz(PDF* unpol_pdf, double x, double Q2){
 
 //########################################################################################
 double calculate_neutron_Abeam(PDF* unpol_pdf, double x, double Q2, double y){
-	double F1g = calculate_neutron_F1g(unpol_pdf, x, Q2);
+	double F1g = calculate_neutron_F2g(unpol_pdf, x, Q2)/(2.0*x);  //no R and target mass correction, same as gz structure functions, so they cancel in ratio
 	double F1gz = calculate_neutron_F1gz(unpol_pdf, x, Q2);
 	double F3gz = calculate_neutron_F3gz(unpol_pdf, x, Q2);
 
@@ -366,7 +366,7 @@ double calculate_neutron_AL(PDF* unpol_pdf, PDF* pol_pdf, double x, double Q2, d
 	double Y_m = 2.0*y - y*y;
 	double Y_p = y*y -2.0*y + 2;
 
-	double F1g = calculate_neutron_F1g(unpol_pdf, x, Q2);
+	double F1g = calculate_neutron_F2g(unpol_pdf, x, Q2)/(2.0*x);  //no R and target mass correction, same as gz structure functions, so they cancel in ratio
 	double g1gz = calculate_neutron_g1gz(pol_pdf, x, Q2);
 	double g5gz = calculate_neutron_g5gz(pol_pdf, x, Q2);
 
@@ -382,7 +382,7 @@ double calculate_neutron_AL_g1gz(PDF* unpol_pdf, PDF* pol_pdf, double x, double 
 	double Y_m = 2.0*y - y*y;
 	double Y_p = y*y -2.0*y + 2;
 
-	double F1g = calculate_neutron_F1g(unpol_pdf, x, Q2);
+	double F1g = calculate_neutron_F2g(unpol_pdf, x, Q2)/(2.0*x);  //no R and target mass correction, same as gz structure functions, so they cancel in ratio
 	double g1gz = calculate_neutron_g1gz(pol_pdf, x, Q2);
 	// double g5gz = calculate_neutron_g5gz(pol_pdf, x, Q2);
 
@@ -399,7 +399,7 @@ double calculate_neutron_AL_g5gz(PDF* unpol_pdf, PDF* pol_pdf, double x, double 
 	// double Y_m = 2.0*y - y*y;
 	// double Y_p = y*y -2.0*y + 2;
 
-	double F1g = calculate_neutron_F1g(unpol_pdf, x, Q2);
+	double F1g = calculate_neutron_F2g(unpol_pdf, x, Q2)/(2.0*x);  //no R and target mass correction, same as gz structure functions, so they cancel in ratio
 	// double g1gz = calculate_neutron_g1gz(pol_pdf, x, Q2);
 	double g5gz = calculate_neutron_g5gz(pol_pdf, x, Q2);
 

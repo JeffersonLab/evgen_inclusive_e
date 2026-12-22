@@ -478,9 +478,11 @@ int  main(Int_t argc, char *argv[])
             //neutron
             double A_beam_neutron=calculate_neutron_Abeam(unpol_pdf,  x,  Q2,  y);
             double A_L_neutron=calculate_neutron_AL(unpol_pdf,  pol_pdf, x,  Q2,  y);
-            // do an average for the asymmetry according to Z and A
-            Abeam= (Z*A_beam_proton + (A-Z)*A_beam_neutron)/A;
-            AL= (Z*A_L_proton + (A-Z)*A_L_neutron)/A;
+            // do an average for the asymmetry according to Z and A, weighted by F1g (cross section) of proton and neutron
+            double weight_proton=Z*calculate_proton_F1g(unpol_pdf,  x,  Q2);
+            double weight_neutron=(A-Z)*calculate_neutron_F1g(unpol_pdf,  x,  Q2);
+            Abeam= (weight_proton*A_beam_proton + weight_neutron*A_beam_neutron)/(weight_proton+weight_neutron);
+            AL= (weight_proton*A_L_proton + weight_neutron*A_L_neutron)/(weight_proton+weight_neutron);
 
 
             T->Fill();
